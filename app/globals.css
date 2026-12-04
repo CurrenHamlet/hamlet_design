@@ -1,29 +1,94 @@
 @import "tailwindcss";
 
-/* Typography: Bebas Neue for display/h1/h2; Plus Jakarta Sans for h3/body/small */
-/* Accent (#e85d2a): display heading line 2 and primary CTAs only — never body text, never adjacent elements */
+/*
+  Typography
+  - font-display (Bebas Neue): hero name, section headings (h2), card titles (h3)
+  - font-sans (Plus Jakarta Sans): everything else; it's the page default, so no class needed
+
+  Accent orange
+  - accent (#e85d2a): large text only (headline highlights), heading rule bars, accent icons.
+    It fails contrast for small text on our light backgrounds (~3.3:1).
+  - accent-strong (#b8441a): use for orange SMALL text (labels, eyebrows), 5.4:1 on white.
+  - Primary buttons are heading green, not orange.
+*/
 
 @theme {
-  /* Colors */
-  --color-bg: #faf7f2;
+  /* Colors: backgrounds, lightest to darkest */
+  --color-surface: #ffffff; /* cards */
+  --color-bg: #faf7f2; /* page */
+  --color-sand: #f1ebe1; /* alternate section bg, callouts */
+  --color-placeholder: #e3dacb; /* empty photo boxes */
+
+  /* Colors: borders */
+  --color-line: #e8e0d3;
+  --color-line-strong: #c9bba4;
+
+  /* Colors: text */
   --color-heading: #142810;
   --color-text: #5c4a32;
+  --color-muted: #6b5b43; /* captions */
+
+  /* Colors: brand */
   --color-green: #3a6b20;
   --color-accent: #e85d2a;
+  --color-accent-strong: #b8441a;
+
+  /*
+    Type scale
+    Headings are fluid: clamp(smallest, scaling value, largest).
+    Each one sits at its smallest size on a 375px phone and grows
+    steadily to its largest size at a 1200px screen.
+  */
+  --text-display: clamp(5.5rem, 3.9rem + 6.8vw, 9rem); /* 88px → 144px */
+  --text-display--line-height: 0.9;
+  --text-h2: clamp(2.75rem, 2.18rem + 2.42vw, 4rem); /* 44px → 64px */
+  --text-h2--line-height: 1;
+  --text-h3: clamp(2.25rem, 1.91rem + 1.45vw, 3rem); /* 36px → 48px */
+  --text-h3--line-height: 1;
+  --text-tagline: clamp(1.75rem, 1.41rem + 1.45vw, 2.5rem); /* 28px → 40px */
+  --text-tagline--line-height: 1.2;
+  --text-lead: 1.25rem; /* 20px */
+  --text-lead--line-height: 1.6;
+  --text-body: 1.0625rem; /* 17px */
+  --text-body--line-height: 1.6;
+  --text-small: 0.875rem; /* 14px */
+  --text-small--line-height: 1.5;
+  --text-caption: 0.8125rem; /* 13px */
+  --text-caption--line-height: 1.5;
+
+  /* Small uppercase labels ("Web design", "Tech support") */
+  --tracking-eyebrow: 0.15em;
+
+  /* Card corners. Photos use rounded-3xl (24px), smaller boxes rounded-2xl/xl. */
+  --radius-card: 1.25rem; /* 20px */
+
+  /* LEGACY: still used by the old Hero/Navbar; delete once both are rebuilt */
   --color-panel: #c8d4be;
-
-  /* Type scale */
-  --text-display: 7.5rem;
-  --text-display--line-height: 1;
-  --text-h1: 4rem;
-  --text-h1--line-height: 1.1;
-  --text-h2: 2.5rem;
-  --text-h2--line-height: 1.2;
-  --text-h3: 1.5rem;
-  --text-body: 1.125rem;
-  --text-small: 0.875rem;
-
-  /* Section spacing — use px-section / py-section for consistent rhythm */
   --spacing-section: 4rem;
   --spacing-section-y: 5rem;
+}
+
+/*
+  Fonts. `inline` makes utilities like font-display use the value directly
+  rather than pointing at a variable defined on :root. The next/font
+  variables (--font-bebas-neue etc.) are set by a class in layout.jsx.
+*/
+@theme inline {
+  --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bebas-neue), ui-sans-serif, sans-serif;
+}
+
+/*
+  Page container: content up to 1200px wide, centred, with side padding
+  (20px on phones, 32px from md). Use it on the inner wrapper of a section:
+  <section><div class="page-container">…</div></section>
+*/
+@utility page-container {
+  margin-inline: auto;
+  max-width: calc(75rem + 2 * 2rem);
+  padding-inline: 1.25rem;
+
+  @variant md {
+    padding-inline: 2rem;
+  }
 }

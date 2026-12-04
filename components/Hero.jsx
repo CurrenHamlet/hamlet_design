@@ -3,13 +3,13 @@ export default function Hero() {
     <section className="flex min-h-screen bg-bg pt-20">
       {/* Left Content */}
       <div className="flex flex-col justify-center px-section py-section-y w-[65%]">
-        <p className="font-(family-name:--font-bebas-neue) text-green tracking-[1.0em] text-h3 uppercase mb-4">
+        <p className="font-display text-green tracking-[1.0em] text-h3 uppercase mb-4">
           Hamlet Design
         </p>
-        <h1 className="font-(family-name:--font-bebas-neue) text-heading text-display uppercase">
+        <h1 className="font-display text-heading text-display uppercase">
           Designed With Care
         </h1>
-        <h1 className="font-(family-name:--font-bebas-neue) text-accent text-display uppercase mb-8">
+        <h1 className="font-display text-accent text-display uppercase mb-8">
           Built For You
         </h1>
         <p className="text-text text-body leading-relaxed mb-10">
