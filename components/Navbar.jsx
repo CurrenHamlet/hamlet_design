@@ -1,27 +1,47 @@
+import ButtonLink from "@/components/ButtonLink";
+import MobileMenu from "@/components/MobileMenu";
+
 const links = [
-  { label: "Work", href: "/work" },
+  { label: "Design", href: "#design" },
+  { label: "Support", href: "#support" },
+  { label: "Photography", href: "#photography" },
   { label: "About", href: "#about" },
-  { label: "Blog", href: "/blog" },
-  { label: "Services", href: "/services" },
-  { label: "Contact", href: "#contact" },
 ];
 
 export default function Navbar() {
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-section py-6">
-      <span className="text-heading text-body">Curren Hamlet</span>
-      <ul className="flex gap-10">
-        {links.map(({ label, href }) => (
-          <li key={label}>
-            <a
-              href={href}
-              className="text-heading hover:opacity-60 transition-opacity"
-            >
-              {label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
+    <header className="sticky top-0 z-50 bg-bg/95 backdrop-blur-sm">
+      <div className="page-container flex items-center justify-between gap-4 py-4 md:py-6">
+        <a
+          href="#top"
+          className="font-display text-2xl tracking-wide text-heading md:text-3xl"
+        >
+          Curren Hamlet
+        </a>
+
+        <nav aria-label="Main" className="flex items-center gap-3 md:gap-7">
+          {/* Desktop links: hidden on phones, shown in a row from md up */}
+          <ul className="hidden items-center gap-7 md:flex">
+            {links.map(({ label, href }) => (
+              <li key={href}>
+                <a
+                  href={href}
+                  className="text-small font-semibold text-heading transition-colors hover:text-green"
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <ButtonLink href="#contact" size="sm">
+            Let&apos;s talk
+          </ButtonLink>
+
+          {/* Phone menu: a client component, hidden from md up */}
+          <MobileMenu links={links} />
+        </nav>
+      </div>
+    </header>
   );
 }

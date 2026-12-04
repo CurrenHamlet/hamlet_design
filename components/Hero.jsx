@@ -1,6 +1,6 @@
 export default function Hero() {
   return (
-    <section className="flex min-h-screen bg-bg pt-20">
+    <section className="flex min-h-screen bg-bg">
       {/* Left Content */}
       <div className="flex flex-col justify-center px-section py-section-y w-[65%]">
         <p className="font-display text-green tracking-[1.0em] text-h3 uppercase mb-4">
