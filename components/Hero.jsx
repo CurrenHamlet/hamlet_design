@@ -1,39 +1,54 @@
+import ButtonLink from "@/components/ButtonLink";
+import Photo from "@/components/Photo";
+// import ridge from "@/public/photos/ridge.jpg"; <- Uncomment this line and the `src` prop in the <Photo> component below to use a real photo instead of a placeholder.
+
 export default function Hero() {
   return (
-    <section className="flex min-h-screen bg-bg">
-      {/* Left Content */}
-      <div className="flex flex-col justify-center px-section py-section-y w-[65%]">
-        <p className="font-display text-green tracking-[1.0em] text-h3 uppercase mb-4">
-          Hamlet Design
-        </p>
-        <h1 className="font-display text-heading text-display uppercase">
-          Designed With Care
-        </h1>
-        <h1 className="font-display text-accent text-display uppercase mb-8">
-          Built For You
-        </h1>
-        <p className="text-text text-body leading-relaxed mb-10">
-          I design and build websites that are thoughtful, fast, and made for
-          real people. From concept to code — I handle it all.
-        </p>
-        <div className="flex gap-4">
-          <a
-            href="#work"
-            className="bg-accent text-white px-8 py-4 hover:opacity-90 transition-opacity rounded-sm"
-          >
-            View my Work
-          </a>
-          <a
-            href="#about"
-            className="border-2 border-heading text-heading px-8 py-4 hover:bg-heading hover:text-white transition-colors rounded-sm"
-          >
-            About Me
-          </a>
-        </div>
-      </div>
+    <section id="top">
+      <div className="page-container flex flex-col gap-12 pt-10 pb-18 lg:flex-row lg:items-center lg:gap-16 lg:pt-18 lg:pb-24">
+        {/* Text column: takes all the space the photo doesn't */}
+        <div className="flex min-w-0 flex-col gap-5 lg:flex-1">
+          <p className="text-small font-bold tracking-eyebrow text-green uppercase">
+            Web design · Tech support
+          </p>
 
-      {/* Right Image Panel */}
-      <div className="w-[35%] bg-panel mt-4 mb-0 mr-0" />
+          <h1 className="font-display text-display text-heading">
+            Curren
+            <br />
+            Hamlet
+          </h1>
+
+          <p className="mt-2 text-tagline font-bold text-heading">
+            Tech that works <span className="text-accent">with you.</span>
+          </p>
+
+          <p className="max-w-130 text-lead">
+            Websites and tech support for small teams who&apos;d rather be doing
+            their real work.
+          </p>
+
+          <div className="mt-3 flex flex-wrap gap-3">
+            <ButtonLink href="#contact">Let&apos;s talk</ButtonLink>
+            <ButtonLink href="#work" variant="outline">
+              See my work
+            </ButtonLink>
+          </div>
+        </div>
+
+        {/* Photo column: full width on phones, capped at 420px */}
+        <figure className="flex w-full max-w-105 flex-col gap-2.5">
+          <Photo
+            className="aspect-4/5 rounded-3xl"
+            alt="Landscape photo placeholder"
+            label="[YOUR BEST LANDSCAPE — TALL CROP]"
+            sizes="(min-width: 460px) 420px, 100vw"
+            loading="eager"
+          />
+          <figcaption className="text-caption text-muted">
+            [Location] · Photo by Curren
+          </figcaption>
+        </figure>
+      </div>
     </section>
   );
 }

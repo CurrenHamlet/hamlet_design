@@ -61,11 +61,6 @@
 
   /* Card corners. Photos use rounded-3xl (24px), smaller boxes rounded-2xl/xl. */
   --radius-card: 1.25rem; /* 20px */
-
-  /* LEGACY: still used by the old Hero/Navbar; delete once both are rebuilt */
-  --color-panel: #c8d4be;
-  --spacing-section: 4rem;
-  --spacing-section-y: 5rem;
 }
 
 /*
