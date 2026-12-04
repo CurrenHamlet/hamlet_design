@@ -74,7 +74,7 @@
 }
 
 /*
-  Page container: content up to 1200px wide, centred, with side padding
+  Page container: content up to 1200px wide, centered, with side padding
   (20px on phones, 32px from md). Use it on the inner wrapper of a section:
   <section><div class="page-container">…</div></section>
 */
