@@ -1,4 +1,5 @@
 import About from "@/components/About";
+import Contact from "@/components/Contact";
 import Hero from "@/components/Hero";
 import PhotoBand from "@/components/PhotoBand";
 import PhotoPreview from "@/components/PhotoPreview";
@@ -14,6 +15,7 @@ export default function Home() {
       <About />
       <Projects />
       <PhotoPreview />
+      <Contact />
     </main>
   );
 }
