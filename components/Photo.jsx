@@ -30,7 +30,8 @@ function MountainIcon() {
 
 const placeholderTones = {
   solid: "bg-placeholder", // landscapes
-  dashed: "border-2 border-dashed border-line-strong bg-sand", // portraits, project shots
+  dashed: "border-2 border-dashed border-line-strong bg-sand", // portraits
+  dashedLight: "border-2 border-dashed border-line-strong bg-bg", // on sand sections
 };
 
 export default function Photo({
